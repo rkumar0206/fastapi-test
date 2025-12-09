@@ -14,6 +14,7 @@ from sqlmodel import Field, SQLModel
 class BookBase(SQLModel):
     title: str = Field(default="", description="Title of the book")
     author: str = Field(default="", description="Author of the book")
+    year: int = Field(default=0, description="Year of publication")
 
 class Book(BookBase, table=True):
     id: int = Field(default=None, primary_key=True)

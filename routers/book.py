@@ -3,14 +3,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from db.db import get_db
-from db.models.book import Book
+from db.db import get_session
+from db.models import Book
 from services import book_service
 
 router = APIRouter(prefix="/books", tags=["Books"])
 
 @router.get("/{id}", response_model=Book, summary="Get a book by ID")
-def get_book_by_id(id: int, db = Depends(get_db)):
+def get_book_by_id(id: int, db = Depends(get_session)):
     return book_service.get_book_by_id(id, db)
 
 # # pydanitc automatic conversion to response model from dictionary
@@ -29,7 +29,7 @@ def get_book_by_id(id: int, db = Depends(get_db)):
 
 
 @router.get("/", response_model=list[Book], summary="Get all books")
-async def get_books(db = Depends(get_db)):
+async def get_books(db = Depends(get_session)):
     return book_service.get_all_books(db)
 
 @router.post(
@@ -37,5 +37,5 @@ async def get_books(db = Depends(get_db)):
     status_code=201,
     summary="Create a new book",
 )
-async def create_book(book: Book, db: Annotated[Session, Depends(get_db)]):
+async def create_book(book: Book, db: Annotated[Session, Depends(get_session)]):
     return book_service.create_book(book, db)

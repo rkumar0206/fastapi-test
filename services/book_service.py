@@ -1,7 +1,6 @@
-from sqlalchemy import Integer
 from sqlmodel import select
 
-from db.models.book import Book
+from db.models import Book
 
 
 # from models.book import Book as BookDTO

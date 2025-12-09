@@ -18,8 +18,10 @@ from typing import Generator
 
 from sqlmodel import create_engine, Session
 
-engine = create_engine("sqlite:///books_sql_model.db", echo=True)
+from core.config import settings
 
-def get_db() -> Generator[Session, None, None]:
+engine = create_engine(settings.postgres_url, echo=True)
+
+def get_session() -> Generator[Session, None, None]:
     with Session(engine) as session:
         yield session
